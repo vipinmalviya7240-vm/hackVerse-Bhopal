@@ -1,0 +1,6 @@
+{
+  "name": "WeakSpot",
+  "description": "A Gemini-powered Learning Buddy that diagnoses conceptual gaps from your notes, PDFs, or topics, drills misconceptions with note-quoted feedback, tracks mastery, and tutors weak spots in English or Hinglish.",
+  "requestFramePermissions": ["microphone", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

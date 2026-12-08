@@ -1,0 +1,175 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme inline {
+  --font-sans: var(--font-plus-jakarta), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: var(--font-plus-jakarta), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--font-plus-jakarta), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #121414;
+    color: #F2F2F2;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Pure CSS Animations (No extra libraries, never hides content if CSS fails) ---------- */
+
+@keyframes ws-quiz-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ws-correct-glow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(31, 111, 67, 0);
+  }
+  35% {
+    box-shadow: 0 0 0 4px rgba(111, 207, 151, 0.28), 0 0 22px 0 rgba(31, 111, 67, 0.45);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(31, 111, 67, 0);
+  }
+}
+
+@keyframes ws-wrong-shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  45% {
+    transform: translateX(5px);
+  }
+  70% {
+    transform: translateX(-3px);
+  }
+  88% {
+    transform: translateX(2px);
+  }
+}
+
+@keyframes ws-bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes ws-upgrade-highlight {
+  0% {
+    box-shadow: 0 0 0 0 rgba(111, 207, 151, 0);
+    border-color: #2E3332;
+  }
+  35% {
+    box-shadow: 0 0 0 3px rgba(111, 207, 151, 0.32), 0 0 26px 0 rgba(31, 111, 67, 0.5);
+    border-color: #6FCF97;
+  }
+  100% {
+    box-shadow: 0 0 0 1px rgba(111, 207, 151, 0.22);
+    border-color: #1F6F43;
+  }
+}
+
+@keyframes ws-dot-pulse {
+  0%, 80%, 100% {
+    opacity: 0.28;
+    transform: scale(0.82);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.ws-quiz-enter {
+  animation: ws-quiz-enter 250ms cubic-bezier(0.16, 1, 0.3, 1) 1;
+}
+
+.ws-correct-glow {
+  animation: ws-correct-glow 750ms ease-out 1;
+}
+
+.ws-wrong-shake {
+  animation: ws-wrong-shake 360ms ease-in-out 1;
+}
+
+.ws-bar-fill {
+  transform-origin: left center;
+  animation: ws-bar-grow 600ms cubic-bezier(0.16, 1, 0.3, 1) 1;
+  transition: width 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ws-upgrade-card {
+  animation: ws-upgrade-highlight 900ms ease-out 1 forwards;
+}
+
+.ws-lift {
+  transition: transform 150ms ease, border-color 150ms ease, background-color 150ms ease;
+}
+
+.ws-lift:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.ws-lift:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.ws-thinking-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: #B57BFF;
+  animation: ws-dot-pulse 1.15s ease-in-out infinite;
+}
+
+.ws-thinking-dot-2 {
+  animation-delay: 160ms;
+}
+
+.ws-thinking-dot-3 {
+  animation-delay: 320ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ws-quiz-enter,
+  .ws-correct-glow,
+  .ws-wrong-shake,
+  .ws-bar-fill,
+  .ws-upgrade-card,
+  .ws-thinking-dot {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .ws-lift,
+  .ws-lift:hover:not(:disabled) {
+    transition: none !important;
+    transform: none !important;
+  }
+}
